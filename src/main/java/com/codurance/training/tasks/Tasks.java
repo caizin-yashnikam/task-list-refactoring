@@ -2,22 +2,24 @@ package com.codurance.training.tasks;
 
 import java.io.IOException;
 import java.io.Writer;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class Tasks {
-    static void format(Writer writer, List<Task> tasks) throws IOException {
-        for (Task task : tasks) {
-            writer.write(String.format("[%c] %d: %s%n", (task.isDone() ? 'x' : ' '), task.getId(), task.getDescription()));
+public class Tasks extends ArrayList<Task> {
+    void formatProject(Map<String, List<Task>> projects, Writer writerProject) throws IOException {
+        for (Map.Entry<String, List<Task>> task : projects.entrySet()) {
+            writerProject.write(task.getKey());
+            writerProject.write("\n");
+            Tasks tasks = new Tasks();
+            tasks.addAll(task.getValue());
+            tasks.format(writerProject);
         }
     }
 
-    //TODO
-    static void formatProject(Writer writer) throws IOException {
-        for (Map.Entry<String, List<Task>> project : TaskList.tasks.entrySet()) {
-            writer.write(project.getKey());
-            writer.write("\n");
-            format(writer, project.getValue());
+    void format(Writer writer) throws IOException {
+        for (Task task : this) {
+            writer.write(String.format("[%c] %d: %s%n", (task.isDone() ? 'x' : ' '), task.getId(), task.getDescription()));
         }
     }
 }

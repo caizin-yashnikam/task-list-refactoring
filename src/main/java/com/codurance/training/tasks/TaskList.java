@@ -41,8 +41,10 @@ public final class TaskList {
     }
 
     private void show() throws IOException {
-        Tasks.formatProject(writer);
+        Tasks task= new Tasks();
+        task.formatProject(tasks,writer);
     }
+
 
     private void add(String commandLine) {
         String[] subcommandRest = commandLine.split(" ", 2);
