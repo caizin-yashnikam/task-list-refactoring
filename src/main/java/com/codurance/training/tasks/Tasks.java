@@ -3,19 +3,8 @@ package com.codurance.training.tasks;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 public class Tasks extends ArrayList<Task> {
-    void formatProject(Map<String, List<Task>> projects, Writer writerProject) throws IOException {
-        for (Map.Entry<String, List<Task>> task : projects.entrySet()) {
-            writerProject.write(task.getKey());
-            writerProject.write("\n");
-            Tasks tasks = new Tasks();
-            tasks.addAll(task.getValue());
-            tasks.format(writerProject);
-        }
-    }
 
     void format(Writer writer) throws IOException {
         for (Task task : this) {
